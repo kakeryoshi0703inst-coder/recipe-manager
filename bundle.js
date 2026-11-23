@@ -2,7 +2,8 @@
  * Self-contained Single Bundle for Recipe Manager (Master Ver.6)
  * Optimized for 9:16 Smartphone Experience & Mobile Navigation
  * Updated with Stok naming, Expiration date input, Shopping categories, Stok Sorting,
- * and Free-text Store Input with Autocomplete for Price Addition.
+ * Free-text Store Input with Autocomplete for Price Addition,
+ * and Checked Date recording for Shopping list items.
  */
 
 // ==========================================
@@ -195,7 +196,7 @@ const initialShoppingItems = [
   { id: 'shop_1', name: 'カレールー', category: 'food', quantity: 1, unit: '箱', isChecked: false, memo: '中辛', recipeTitle: 'ポークカレー' },
   { id: 'shop_2', name: 'じゃがいも', category: 'food', quantity: 2, unit: '個', isChecked: false, memo: '買い足し', recipeTitle: 'ポークカレー' },
   { id: 'shop_3', name: '食器用洗剤', category: 'daily', quantity: 1, unit: '本', isChecked: false, memo: '除菌タイプ' },
-  { id: 'shop_4', name: 'トイレットペーパー', category: 'daily', quantity: 1, unit: 'パック', isChecked: true, memo: '12ロール' },
+  { id: 'shop_4', name: 'トイレットペーパー', category: 'daily', quantity: 1, unit: 'パック', isChecked: true, checkedAt: new Date(now - oneDayMs * 1).toISOString().split('T')[0], memo: '12ロール' },
   { id: 'shop_5', name: '牛乳', category: 'drink', quantity: 1, unit: '本(1L)', isChecked: false, memo: '' }
 ];
 
@@ -363,52 +364,6 @@ function analyzeFridgeRecommendations(recipes, inventory) {
 // ==========================================
 // 4.1. AI RECIPE GENERATOR ENGINE (冷蔵庫の食材からレシピ考案)
 // ==========================================
-const AI_RECIPE_TEMPLATES = {
-  // Classic combinations with fallback to dynamic synthesis
-  donburi: {
-    title: 'ふわとろ卵の甘辛とじ丼',
-    category: 'single',
-    timeMinutes: 12,
-    image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=800',
-    tags: ['時短', 'フライパン1つ', '丼もの', 'AIシェフ特製']
-  },
-  teriyaki: {
-    title: 'コク旨 香ばし照り焼き炒め',
-    category: 'main',
-    timeMinutes: 15,
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800',
-    tags: ['主菜', 'ご飯が進む', '定番', 'AIシェフ特製']
-  },
-  stirfry: {
-    title: 'スタミナ香ばしガーリック味噌炒め',
-    category: 'main',
-    timeMinutes: 12,
-    image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800',
-    tags: ['時短', 'がっつり', 'フライパン1つ', 'AIシェフ特製']
-  },
-  healthy_steam: {
-    title: '素材の旨味引き立つ さっぱり生姜ぽん酢蒸し',
-    category: 'main',
-    timeMinutes: 10,
-    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800',
-    tags: ['ヘルシー', '簡単', '低カロリー', 'AIシェフ特製']
-  },
-  soup_rich: {
-    title: '冷蔵庫の恵みたっぷり 具だくさん旨味スープ',
-    category: 'soup',
-    timeMinutes: 12,
-    image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=800',
-    tags: ['スープ', '温まる', '野菜たっぷり', 'AIシェフ特製']
-  },
-  snack_namul: {
-    title: 'やみつき無限 ごま油香るおつまみソテー',
-    category: 'side',
-    timeMinutes: 8,
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800',
-    tags: ['おつまみ', '副菜', '5分~10分', 'AIシェフ特製']
-  }
-};
-
 const RECIPE_FOOD_IMAGES = [
   'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800',
   'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800',
@@ -439,8 +394,6 @@ function generateAiRecipeEngine(selectedItems = [], mood = 'main', userCustomNot
   const hasTofu = ingNames.some(n => n.includes('豆腐') || n.includes('厚揚げ') || n.includes('油揚げ'));
   const hasOnion = ingNames.some(n => n.includes('玉ねぎ') || n.includes('長ねぎ') || n.includes('ねぎ'));
   const hasCabbage = ingNames.some(n => n.includes('キャベツ') || n.includes('白菜'));
-  const hasCarrot = ingNames.some(n => n.includes('人参') || n.includes('にんじん'));
-  const hasTomato = ingNames.some(n => n.includes('トマト'));
 
   let title = '';
   let category = 'main';
@@ -464,7 +417,6 @@ function generateAiRecipeEngine(selectedItems = [], mood = 'main', userCustomNot
 
   // Mood-based logic & pairings
   if (mood === 'quick' || (hasEgg && ingNames.length <= 2 && mood !== 'soup')) {
-    // Quick stir-fry or bowl
     if (hasEgg && hasOnion) {
       title = (seed % 2 === 0) ? `黄金たまごトロトロ！${secondary ? secondary + 'と' : ''}玉ねぎの甘辛卵とじ` : `忙しい日の絶品 ${primary}のふんわりオムレツ`;
       category = 'main';
@@ -1156,7 +1108,7 @@ class MobileApp {
             <span>🛒 買い物リスト</span>
             <span class="text-xs text-sky-600 font-mono">(${unchecked.length}件)</span>
           </h2>
-          ${checked.length > 0 ? `<button id="btn-clear-chk" class="text-[11px] text-slate-400 hover:text-rose-500">購入済みクリア</button>` : ''}
+          ${checked.length > 0 ? `<button id="btn-clear-chk" class="text-[11px] text-slate-400 hover:text-rose-500">購入済みクリア (${checked.length})</button>` : ''}
         </div>
 
         <div class="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
@@ -1221,18 +1173,36 @@ class MobileApp {
             `;
           }).join('')}
 
-          ${checked.map(i => `
-            <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border opacity-60 flex items-center justify-between text-xs gap-2">
-              <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                <input type="checkbox" checked data-chk="${i.id}" class="w-4 h-4 rounded cursor-pointer shrink-0" />
-                <span class="line-through text-slate-400 truncate cursor-pointer" data-edit-shop="${i.id}">${i.name}</span>
+          ${checked.map(i => {
+            const catObj = ShoppingCategories.find(c => c.id === (i.category || 'food'));
+            return `
+              <div class="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800 opacity-75 flex items-center justify-between text-xs gap-2 transition-all">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  <input type="checkbox" checked data-chk="${i.id}" class="w-4 h-4 rounded cursor-pointer shrink-0 text-sky-500 accent-sky-500" />
+                  <div class="min-w-0 flex-1 cursor-pointer" data-edit-shop="${i.id}">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="line-through text-slate-400 font-bold truncate">${i.name}</span>
+                      ${i.quantity ? `<span class="line-through text-slate-400 font-mono text-[10px]">(${i.quantity} ${i.unit || ''})</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                      ${i.checkedAt ? `
+                        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-bold bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.2 rounded border border-emerald-200 dark:border-emerald-800 shrink-0">
+                          ${i.checkedAt.replace(/-/g, '/')}
+                        </span>
+                      ` : ''}
+                      <span class="text-[9px] px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-700/60 text-slate-400 shrink-0">${catObj ? catObj.name : '食材'}</span>
+                      ${i.recipeTitle ? `<span class="text-[9px] text-slate-400 truncate">📖 ${i.recipeTitle}</span>` : ''}
+                      ${i.memo ? `<span class="text-[9px] text-slate-400 truncate">💬 ${i.memo}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button data-edit-shop="${i.id}" class="p-1.5 text-slate-400 hover:text-sky-600 bg-white dark:bg-slate-800 rounded-lg text-xs" title="編集">✏️</button>
+                  <button data-del-s="${i.id}" class="text-slate-400 hover:text-rose-500 text-xs p-1" title="削除">✕</button>
+                </div>
               </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button data-edit-shop="${i.id}" class="p-1 text-slate-400 text-xs" title="編集">✏️</button>
-                <button data-del-s="${i.id}" class="text-slate-400 text-xs p-1" title="削除">✕</button>
-              </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
 
           ${filtered.length === 0 ? `
             <div class="p-8 text-center text-xs text-slate-400 bg-white dark:bg-slate-800/50 rounded-2xl border">
@@ -1264,7 +1234,20 @@ class MobileApp {
     el.querySelectorAll('[data-chk]').forEach(c => {
       c.onchange = async () => {
         const item = this.state.shopping.find(x => x.id === c.getAttribute('data-chk'));
-        if (item) { item.isChecked = !item.isChecked; await db.put('shopping', item); this.render(); }
+        if (item) {
+          item.isChecked = !item.isChecked;
+          if (item.isChecked) {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            item.checkedAt = `${year}-${month}-${day}`;
+          } else {
+            delete item.checkedAt;
+          }
+          await db.put('shopping', item);
+          this.render();
+        }
       };
     });
     el.querySelectorAll('[data-edit-shop]').forEach(b => {
@@ -1296,6 +1279,7 @@ class MobileApp {
   showEditShoppingModal(item) {
     const modal = document.createElement('div');
     modal.className = 'absolute inset-0 z-50 bg-white dark:bg-slate-900 p-5 overflow-y-auto space-y-4 animate-fadeIn modal-screen';
+    const todayStr = new Date().toISOString().split('T')[0];
 
     modal.innerHTML = `
       <div class="flex justify-between items-center">
@@ -1334,6 +1318,13 @@ class MobileApp {
           </select>
         </div>
 
+        ${item.isChecked ? `
+          <div>
+            <label class="block font-bold mb-1">チェック日 (購入日)</label>
+            <input id="es-checked-at" type="date" value="${item.checkedAt || todayStr}" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border rounded-xl font-mono text-xs" />
+          </div>
+        ` : ''}
+
         <div>
           <label class="block font-bold mb-1">メモ (任意)</label>
           <input id="es-memo" type="text" value="${item.memo || ''}" placeholder="例: セール品, 特売" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border rounded-xl text-xs" />
@@ -1357,6 +1348,9 @@ class MobileApp {
       const cat = modal.querySelector('#es-cat').value;
       const memo = modal.querySelector('#es-memo').value.trim();
 
+      const checkedAtInput = modal.querySelector('#es-checked-at');
+      const checkedAt = checkedAtInput ? checkedAtInput.value : item.checkedAt;
+
       await db.put('shopping', {
         ...item,
         name,
@@ -1364,6 +1358,7 @@ class MobileApp {
         unit,
         category: cat,
         memo,
+        checkedAt: item.isChecked ? (checkedAt || todayStr) : undefined,
         updatedAt: new Date().toISOString()
       });
 
