@@ -808,15 +808,15 @@ class MobileApp {
     ];
 
     el.innerHTML = `
-      <nav class="fixed bottom-0 left-0 right-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5">
+      <nav class="w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 pt-1 pb-1">
         <div class="flex items-center justify-around max-w-2xl mx-auto">
           ${items.map(it => {
             const active = this.state.tab === it.id && !this.state.selectedRecId;
             return `
-              <button data-tab="${it.id}" class="relative flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${active ? 'text-orange-500 font-bold scale-105' : 'text-slate-400'}">
-                <span class="text-lg leading-none">${it.icon}</span>
-                <span class="text-[10px] mt-1">${it.label}</span>
-                ${it.count > 0 ? `<span class="absolute top-0 right-1.5 w-4 h-4 bg-orange-500 text-white rounded-full text-[9px] flex items-center justify-center font-bold">${it.count}</span>` : ''}
+              <button data-tab="${it.id}" class="relative flex flex-col items-center justify-center py-0.5 px-3 rounded-xl transition-all ${active ? 'text-orange-500 font-bold scale-105' : 'text-slate-400'}">
+                <span class="text-xl leading-none">${it.icon}</span>
+                <span class="text-[10px] mt-0.5 leading-tight">${it.label}</span>
+                ${it.count > 0 ? `<span class="absolute -top-1 right-1 w-4 h-4 bg-orange-500 text-white rounded-full text-[9px] flex items-center justify-center font-bold">${it.count}</span>` : ''}
               </button>
             `;
           }).join('')}

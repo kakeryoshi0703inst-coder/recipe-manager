@@ -114,11 +114,10 @@
       min-width: 0 !important;
     }
 
-    /* True Fullscreen Setup with Zero Unwanted Margins */
+    /* True Edge-to-Edge Fullscreen Layout */
     html, body {
       width: 100%;
       height: 100%;
-      height: 100dvh;
       margin: 0;
       padding: 0;
       overflow: hidden;
@@ -132,6 +131,11 @@
     }
     
     .fullscreen-app {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       height: 100dvh;
@@ -139,43 +143,45 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      position: relative;
       background-color: #f8fafc;
       overflow: hidden;
+      z-index: 1;
     }
 
     .dark .fullscreen-app {
       background-color: #090d16;
     }
 
-    /* Safe Area Spacing for Notch / Dynamic Island / Navigation Bar */
+    /* Safe Area Spacing */
     @supports (padding-top: env(safe-area-inset-top)) {
       #app-header header {
-        padding-top: max(env(safe-area-inset-top, 0px), 10px) !important;
-      }
-      #app-mobile-nav nav {
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px) !important;
+        padding-top: max(env(safe-area-inset-top, 0px), 8px) !important;
       }
       .modal-screen {
         padding-top: max(env(safe-area-inset-top, 0px), 16px) !important;
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px) !important;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px) !important;
       }
+    }
+
+    /* Bottom Navigation Safe Padding (tight & bottom-aligned) */
+    #app-mobile-nav nav {
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), 4px);
     }
   </style>
 </head>
 <body class="h-full text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-orange-500 selection:text-white">
   
-  <!-- Fullscreen Device / App Container -->
+  <!-- Fullscreen Edge-to-Edge App Container -->
   <div id="phone-container" class="fullscreen-app">
 
     <!-- App Header (Sticky Top) -->
-    <div id="app-header" class="w-full shrink-0"></div>
+    <div id="app-header" class="w-full shrink-0 z-30"></div>
 
     <!-- Main Scrollable Content Area -->
-    <main id="app-main-view" class="flex-1 overflow-y-auto overflow-x-hidden p-4 pb-28 scrollbar-none w-full max-w-2xl mx-auto"></main>
+    <main id="app-main-view" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4 pb-6 scrollbar-none w-full max-w-2xl mx-auto"></main>
 
-    <!-- Smartphone Mobile Bottom Navigation (Sticky Bottom) -->
-    <div id="app-mobile-nav" class="w-full shrink-0"></div>
+    <!-- Smartphone Mobile Bottom Navigation (Edge-to-Edge Bottom) -->
+    <div id="app-mobile-nav" class="w-full shrink-0 z-30"></div>
 
     <!-- Hidden desktop sidebar placeholder for state compatibility -->
     <div id="app-sidebar" class="hidden"></div>
