@@ -729,24 +729,26 @@ class MobileApp {
     if (this.state.selectedRecId) {
       const rec = this.state.recipes.find(r => r.id === this.state.selectedRecId);
       el.innerHTML = `
-        <header class="flex items-center justify-between px-4 py-2.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
-          <button id="hdr-back-btn" class="flex items-center gap-1.5 py-1 text-xs font-bold text-orange-500 active:opacity-60">
-            <span class="text-base font-bold">←</span>
-            <span>レシピ一覧に戻る</span>
-          </button>
-          <div class="flex items-center gap-1.5">
-            ${!this.state.isOnline ? `
-              <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 text-[10px] font-bold border border-amber-300 dark:border-amber-800 flex items-center gap-1">
-                <span>📡</span>
-                <span>オフライン</span>
-              </span>
-            ` : ''}
-            <button id="hdr-theme" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs">
-              ${this.state.isDark ? '☀️' : '🌙'}
+        <header class="w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+          <div class="max-w-2xl mx-auto flex items-center justify-between px-4 py-2.5">
+            <button id="hdr-back-btn" class="flex items-center gap-1.5 py-1 text-xs font-bold text-orange-500 active:opacity-60">
+              <span class="text-base font-bold">←</span>
+              <span>レシピ一覧に戻る</span>
             </button>
-            <button id="hdr-edit-rec" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold active:scale-95">
-              <span>✏️ 編集</span>
-            </button>
+            <div class="flex items-center gap-1.5">
+              ${!this.state.isOnline ? `
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 text-[10px] font-bold border border-amber-300 dark:border-amber-800 flex items-center gap-1">
+                  <span>📡</span>
+                  <span>オフライン</span>
+                </span>
+              ` : ''}
+              <button id="hdr-theme" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs">
+                ${this.state.isDark ? '☀️' : '🌙'}
+              </button>
+              <button id="hdr-edit-rec" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold active:scale-95">
+                <span>✏️ 編集</span>
+              </button>
+            </div>
           </div>
         </header>
       `;
@@ -764,27 +766,29 @@ class MobileApp {
     }
 
     el.innerHTML = `
-      <header class="flex items-center justify-between px-4 py-2.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
-        <div class="flex items-center gap-2 cursor-pointer" id="hdr-logo">
-          <span class="text-2xl">🍳</span>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <h1 class="text-sm font-black tracking-tight text-slate-900 dark:text-white leading-tight">Recipe Manager</h1>
-              ${!this.state.isOnline ? `
-                <span class="px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 text-[9px] font-bold border border-amber-300 dark:border-amber-800">📡 オフライン</span>
-              ` : ''}
+      <header class="w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-2xl mx-auto flex items-center justify-between px-4 py-2.5">
+          <div class="flex items-center gap-2 cursor-pointer" id="hdr-logo">
+            <span class="text-2xl">🍳</span>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h1 class="text-sm font-black tracking-tight text-slate-900 dark:text-white leading-tight">Recipe Manager</h1>
+                ${!this.state.isOnline ? `
+                  <span class="px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 text-[9px] font-bold border border-amber-300 dark:border-amber-800">📡 オフライン</span>
+                ` : ''}
+              </div>
+              <span class="text-[10px] text-orange-500 font-bold">Personal Recipe OS • PWA</span>
             </div>
-            <span class="text-[10px] text-orange-500 font-bold">Ver.6 • 9:16 Mobile • PWA</span>
           </div>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button id="hdr-theme" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs">
-            ${this.state.isDark ? '☀️' : '🌙'}
-          </button>
-          <button id="hdr-add" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-md active:scale-95">
-            <span>＋</span>
-            <span>レシピ</span>
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button id="hdr-theme" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs">
+              ${this.state.isDark ? '☀️' : '🌙'}
+            </button>
+            <button id="hdr-add" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold shadow-md active:scale-95">
+              <span>＋</span>
+              <span>レシピ</span>
+            </button>
+          </div>
         </div>
       </header>
     `;
@@ -804,8 +808,8 @@ class MobileApp {
     ];
 
     el.innerHTML = `
-      <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 max-w-[430px] mx-auto">
-        <div class="flex items-center justify-around">
+      <nav class="fixed bottom-0 left-0 right-0 z-40 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5">
+        <div class="flex items-center justify-around max-w-2xl mx-auto">
           ${items.map(it => {
             const active = this.state.tab === it.id && !this.state.selectedRecId;
             return `

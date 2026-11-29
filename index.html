@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Recipe Manager - 料理のためのパーソナルOS (9:16 スマホ最適化)</title>
+  <title>Recipe Manager - 料理のためのパーソナルOS</title>
   
   <!-- Favicon & PWA Icons -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
@@ -45,9 +45,6 @@
               900: '#7c2d12',
             }
           },
-          aspectRatio: {
-            '9/16': '9 / 16',
-          },
           keyframes: {
             fadeIn: {
               '0%': { opacity: '0', transform: 'translateY(4px)' },
@@ -63,7 +60,7 @@
   </script>
 
   <style>
-    /* Custom mobile-first scrollbar */
+    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -117,16 +114,29 @@
       min-width: 0 !important;
     }
 
-    /* 9:16 Smartphone Container Setup */
-    body {
-      background-color: #0f172a; /* Slate 900 background for PC simulator effect */
+    /* True Fullscreen Setup with Zero Unwanted Margins */
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-overflow-scrolling: touch;
+      background-color: #f8fafc;
+    }
+
+    html.dark, html.dark body {
+      background-color: #090d16;
     }
     
-    .phone-frame {
+    .fullscreen-app {
       width: 100%;
-      max-width: 430px; /* iPhone 15 Pro Max width standard */
+      height: 100%;
       height: 100dvh;
-      margin: 0 auto;
+      margin: 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -134,73 +144,38 @@
       overflow: hidden;
     }
 
-    .dark .phone-frame {
+    .dark .fullscreen-app {
       background-color: #090d16;
     }
 
-    /* Safe Area Spacing for Mobile / PWA */
+    /* Safe Area Spacing for Notch / Dynamic Island / Navigation Bar */
     @supports (padding-top: env(safe-area-inset-top)) {
-      @media (max-width: 639px) {
-        #app-header header {
-          padding-top: max(env(safe-area-inset-top, 0px), 14px) !important;
-        }
-        #app-mobile-nav nav {
-          padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px) !important;
-        }
-        .modal-screen {
-          padding-top: max(env(safe-area-inset-top, 0px), 20px) !important;
-          padding-bottom: max(env(safe-area-inset-bottom, 0px), 20px) !important;
-        }
+      #app-header header {
+        padding-top: max(env(safe-area-inset-top, 0px), 10px) !important;
       }
-    }
-
-    @media (min-width: 640px) {
-      body {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        padding: 16px;
-        background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      #app-mobile-nav nav {
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px) !important;
       }
-      .phone-frame {
-        height: 890px;
-        max-height: 94vh;
-        border-radius: 46px;
-        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 10px #1e293b, 0 0 0 12px #334155;
-      }
-      .dark .phone-frame {
-        box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 0 10px #0f172a, 0 0 0 12px #1e293b;
+      .modal-screen {
+        padding-top: max(env(safe-area-inset-top, 0px), 16px) !important;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px) !important;
       }
     }
   </style>
 </head>
 <body class="h-full text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-orange-500 selection:text-white">
   
-  <!-- Smartphone 9:16 Device Container -->
-  <div id="phone-container" class="phone-frame shadow-2xl">
-    
-    <!-- Smartphone Dynamic Island / Notch Bar (Visible on desktop frame) -->
-    <div class="hidden sm:flex items-center justify-between px-7 pt-3 pb-1 text-[12px] font-semibold text-slate-800 dark:text-slate-200 z-50 select-none bg-transparent">
-      <span id="phone-clock" class="font-mono">12:00</span>
-      <div class="w-24 h-5 bg-black rounded-full mx-auto flex items-center justify-end px-2 gap-1.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700"></span>
-        <span class="w-2 h-2 rounded-full bg-blue-900/60"></span>
-      </div>
-      <div class="flex items-center gap-1.5 text-[11px]">
-        <span id="phone-signal">5G</span>
-        <span>100%</span>
-      </div>
-    </div>
+  <!-- Fullscreen Device / App Container -->
+  <div id="phone-container" class="fullscreen-app">
 
     <!-- App Header (Sticky Top) -->
-    <div id="app-header"></div>
+    <div id="app-header" class="w-full shrink-0"></div>
 
     <!-- Main Scrollable Content Area -->
-    <main id="app-main-view" class="flex-1 overflow-y-auto overflow-x-hidden p-4 pb-24 scrollbar-none"></main>
+    <main id="app-main-view" class="flex-1 overflow-y-auto overflow-x-hidden p-4 pb-28 scrollbar-none w-full max-w-2xl mx-auto"></main>
 
     <!-- Smartphone Mobile Bottom Navigation (Sticky Bottom) -->
-    <div id="app-mobile-nav"></div>
+    <div id="app-mobile-nav" class="w-full shrink-0"></div>
 
     <!-- Hidden desktop sidebar placeholder for state compatibility -->
     <div id="app-sidebar" class="hidden"></div>
@@ -215,19 +190,6 @@
   <!-- Standalone Script -->
   <script src="./bundle.js"></script>
 
-  <!-- Live Clock updater for phone status bar -->
-  <script>
-    function updateClock() {
-      const el = document.getElementById('phone-clock');
-      if (el) {
-        const d = new Date();
-        el.textContent = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
-      }
-    }
-    updateClock();
-    setInterval(updateClock, 10000);
-  </script>
-
   <!-- PWA Service Worker Registration & Offline Management -->
   <script>
     if ('serviceWorker' in navigator) {
@@ -241,16 +203,6 @@
           });
       });
     }
-
-    function updateNetworkStatus() {
-      const sigEl = document.getElementById('phone-signal');
-      if (sigEl) {
-        sigEl.textContent = navigator.onLine ? '5G' : '📶 オフライン';
-      }
-    }
-    window.addEventListener('online', updateNetworkStatus);
-    window.addEventListener('offline', updateNetworkStatus);
-    updateNetworkStatus();
   </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // Service Worker for Recipe Manager PWA (Full Offline Support)
-const CACHE_NAME = 'recipe-manager-v7-offline';
+const CACHE_NAME = 'recipe-manager-v8-fullscreen';
 
 const PRECACHE_ASSETS = [
   './',
